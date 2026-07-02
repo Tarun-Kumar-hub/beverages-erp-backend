@@ -2,6 +2,7 @@ import { authMiddleware, authorizeRoles } from "../middleware/auth.js";
 import express from "express";
 import Joi from "joi";
 import { pool } from "../config/db.js";
+import { blockDemoUser } from "../middleware/demo.js";
 
 const router = express.Router();
 
@@ -71,6 +72,7 @@ router.post(
   "/pack",
   authMiddleware,
   authorizeRoles("admin", "manager"),
+  blockDemoUser,
   async (req, res) => {
     const { error, value } = packSchema.validate(req.body);
 

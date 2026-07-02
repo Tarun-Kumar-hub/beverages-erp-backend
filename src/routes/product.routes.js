@@ -1,4 +1,5 @@
 import { authMiddleware, authorizeRoles } from "../middleware/auth.js";
+import { blockDemoUser } from "../middleware/demo.js";
 
 import express from "express";
 import { pool } from "../config/db.js";
@@ -243,6 +244,7 @@ router.patch(
   "/:id/adjust",
   authMiddleware,
   authorizeRoles("admin", "manager"),
+  blockDemoUser,
   async (req, res) => {
     const client = await pool.connect();
 
@@ -321,6 +323,7 @@ router.patch(
   "/:id/toggle",
   authMiddleware,
   authorizeRoles("admin"),
+  blockDemoUser,
   async (req, res) => {
     try {
       const { id } = req.params;

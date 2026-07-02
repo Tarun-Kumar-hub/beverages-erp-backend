@@ -1,6 +1,8 @@
 import express from "express";
 import { pool } from "../config/db.js";
 import { authMiddleware, authorizeRoles } from "../middleware/auth.js";
+import { blockDemoUser } from "../middleware/demo.js";
+
 const router = express.Router();
 
 //
@@ -13,6 +15,7 @@ router.post(
   "/",
   authMiddleware,
   authorizeRoles("admin", "manager", "staff"),
+  blockDemoUser,
   async (req, res) => {
     const client = await pool.connect();
 
@@ -781,6 +784,7 @@ router.patch(
   "/:id/status",
   authMiddleware,
   authorizeRoles("admin", "manager", "staff"),
+  blockDemoUser,
   async (req, res) => {
     try {
       const { order_status } = req.body;
@@ -860,6 +864,7 @@ router.patch(
   "/:id/payment",
   authMiddleware,
   authorizeRoles("admin", "manager"),
+  blockDemoUser,
   async (req, res) => {
     const client = await pool.connect();
 
@@ -1026,6 +1031,7 @@ router.patch(
   "/:id/cancel",
   authMiddleware,
   authorizeRoles("admin", "manager"),
+  blockDemoUser,
   async (req, res) => {
     const client = await pool.connect();
 
@@ -1209,6 +1215,7 @@ router.delete(
   "/:id",
   authMiddleware,
   authorizeRoles("admin"),
+  blockDemoUser,
   async (req, res) => {
     const client = await pool.connect();
 

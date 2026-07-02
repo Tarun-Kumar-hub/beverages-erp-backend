@@ -2,6 +2,7 @@ import { authMiddleware, authorizeRoles } from "../middleware/auth.js";
 import express from "express";
 import Joi from "joi";
 import { pool } from "../config/db.js";
+import { blockDemoUser } from "../middleware/demo.js";
 
 const router = express.Router();
 
@@ -97,6 +98,7 @@ router.post(
   "/",
   authMiddleware,
   authorizeRoles("admin", "manager", "staff"),
+  blockDemoUser,
   async (req, res) => {
     const { error, value } = customerSchema.validate(req.body);
 
@@ -388,6 +390,7 @@ router.put(
   "/:id",
   authMiddleware,
   authorizeRoles("admin", "manager"),
+  blockDemoUser,
   async (req, res) => {
     const { error, value } = customerSchema.validate(req.body);
 
@@ -484,6 +487,7 @@ router.delete(
   "/:id",
   authMiddleware,
   authorizeRoles("admin"),
+  blockDemoUser,
   async (req, res) => {
     try {
       const result = await pool.query(

@@ -1,6 +1,8 @@
 import express from "express";
 import { pool } from "../config/db.js";
 import { authMiddleware, authorizeRoles } from "../middleware/auth.js";
+import { blockDemoUser } from "../middleware/demo.js";
+
 import Joi from "joi";
 const roleSchema = Joi.object({
   role: Joi.string().valid("admin", "manager", "staff").required(),
@@ -125,6 +127,7 @@ router.patch(
   "/:id/approve",
   authMiddleware,
   authorizeRoles("admin"),
+  blockDemoUser,
   async (req, res) => {
     try {
       const { id } = req.params;
@@ -173,6 +176,7 @@ router.patch(
   "/:id/role",
   authMiddleware,
   authorizeRoles("admin"),
+  blockDemoUser,
   async (req, res) => {
     const client = await pool.connect();
 
@@ -323,6 +327,7 @@ router.patch(
   "/:id/deactivate",
   authMiddleware,
   authorizeRoles("admin"),
+  blockDemoUser,
   async (req, res) => {
     const client = await pool.connect();
 
@@ -464,6 +469,7 @@ router.patch(
   "/:id/activate",
   authMiddleware,
   authorizeRoles("admin"),
+  blockDemoUser,
   async (req, res) => {
     const client = await pool.connect();
 
